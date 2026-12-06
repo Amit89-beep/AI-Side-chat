@@ -24,9 +24,7 @@ Your side-chat history lives only in the panel (kept in `chrome.storage.session`
 
 ## Supported sites
 
-- gemini.google.com
-- chatgpt.com and chat.openai.com
-- claude.ai
+- All websites that allow scraping
 
 On other pages, the extension falls back to generic page text if it can access them, or answers with "No page context".
 
