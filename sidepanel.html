@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Side-Chat</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title-row">
+      <h1>AI Side-Chat</h1>
+      <button id="clearBtn" class="btn ghost" type="button">Clear Side Chat</button>
+    </div>
+
+    <details id="settings" class="settings">
+      <summary>Settings</summary>
+      <div class="settings-body">
+        <label for="apiKey">Gemini API key</label>
+        <div class="row">
+          <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" />
+          <button id="toggleKey" class="btn ghost small" type="button" aria-label="Show or hide API key">Show</button>
+        </div>
+
+        <label for="model">Model name</label>
+        <input id="model" type="text" autocomplete="off" spellcheck="false" placeholder="gemini-2.5-flash" />
+
+        <p class="note">Page text from your active tab is sent to Google's Gemini API with each question.</p>
+        <p id="savedNote" class="saved" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <div class="status-row">
+      <span id="pill" class="pill idle"><span class="dot"></span><span id="pillText">Not connected</span></span>
+      <span id="selBadge" class="badge sel" hidden>Selection included</span>
+      <span id="truncBadge" class="badge trunc" hidden>Recent context only</span>
+    </div>
+  </header>
+
+  <main id="chat" class="chat" aria-live="polite">
+    <div id="emptyState" class="empty">
+      <p><strong>Ask a side question.</strong></p>
+      <p>The conversation on your active tab is read as background context and is never modified. Highlight text on the page to focus a question on it.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <textarea id="input" rows="1" placeholder="Ask a side question…  (Enter to send, Shift+Enter for newline)"></textarea>
+    <button id="sendBtn" class="btn primary" type="button" disabled>Send</button>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
